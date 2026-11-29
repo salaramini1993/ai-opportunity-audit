@@ -33,3 +33,23 @@ def test_no_warning_when_the_answers_already_have_no_opportunities(tmp_path, cap
     src.write_text(json.dumps(data), encoding="utf-8")
     assert main(["--answers", str(src), "--min-priority", "99", "--out", "/dev/null"]) == 0
     assert WARNING not in capsys.readouterr().err
+
+
+
+def test_quadrant_hint_names_only_the_filters_used(capsys):
+    import json as _json
+
+    from aiaudit.scoring import QUADRANTS, score
+
+    data = _json.loads(EXAMPLE.read_text(encoding="utf-8"))
+    results = score(data["answers"], {}, data.get("industry"))
+    present = {r.quadrant for r in results}
+    absent = [name for name in QUADRANTS if name not in present]
+    assert absent, "the bakery example must leave at least one quadrant empty"
+    args = ["--answers", str(EXAMPLE), "--format", "csv", "--out", "/dev/null"]
+    assert main([*args, "--quadrant", absent[0]]) == 0
+    err = capsys.readouterr().err
+    assert WARNING in err
+    assert "Try another --quadrant." in err
+    assert "--min-priority" not in err
+    assert "--top" not in err

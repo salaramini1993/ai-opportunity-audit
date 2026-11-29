@@ -379,9 +379,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.top:
         results = results[: args.top]
     if shown_before_filters and not results and not args.quiet:
+        hints = []
+        if args.min_priority is not None or args.top:
+            hints.append("Try a lower --min-priority or a higher --top.")
+        if args.quadrant:
+            hints.append("Try another --quadrant.")
+        if args.exclude:
+            hints.append("Try fewer --exclude options.")
         print(
-            "Warning: no opportunity is left after the filters. "
-            "Try a lower --min-priority or a higher --top.",
+            "Warning: no opportunity is left after the filters. " + " ".join(hints),
             file=sys.stderr,
         )
 
