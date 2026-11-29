@@ -38,5 +38,6 @@ def test_doc_mentions_the_list_options():
         "--list-areas",
         "--list-languages",
         "--list-formats",
+        "--list-quadrants",
     ):
         assert f"`{name}`" in DOC

@@ -15,6 +15,7 @@ Usage:
     python -m aiaudit --list-areas
     python -m aiaudit --list-languages
     python -m aiaudit --list-formats
+    python -m aiaudit --list-quadrants
     python -m aiaudit --template > my_business.json
 """
 
@@ -154,6 +155,11 @@ def list_formats() -> str:
     return "\n".join(FORMATS)
 
 
+def list_quadrants() -> str:
+    """Return one quadrant name for each line, in the order of QUADRANTS."""
+    return "\n".join(QUADRANTS)
+
+
 def list_questions() -> str:
     """Return one line for each question: its key, then its text."""
     return "\n".join(f"{q.key}: {q.text}" for q in QUESTIONS)
@@ -223,6 +229,11 @@ def main(argv: list[str] | None = None) -> int:
         "--list-formats",
         action="store_true",
         help="Print the report format names that you can use with --format and stop.",
+    )
+    parser.add_argument(
+        "--list-quadrants",
+        action="store_true",
+        help="Print the quadrant names that you can use with --quadrant and stop.",
     )
     parser.add_argument("--name", default=None, help="Business name for the report")
     parser.add_argument("--out", type=Path, default=None, help="Write the report to this file")
@@ -317,6 +328,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.list_formats:
         print(list_formats())
+        return 0
+    if args.list_quadrants:
+        print(list_quadrants())
         return 0
     if args.template:
         print(answers_template())

@@ -28,6 +28,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--quiet` option that hides warnings (errors are still printed)
 - [x] `--exclude KEY` option that hides one opportunity by key (can be repeated)
 - [x] `--quadrant NAME` option that shows only one quadrant (quick win, strategic project, small improvement, not now)
+- [x] `--list-quadrants` option that prints the quadrant names for `--quadrant`
 - [x] `--out` makes the missing folders of the output file, and prints an error if the file cannot be written
 
 ## Catalog

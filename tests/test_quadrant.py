@@ -53,3 +53,19 @@ def test_a_quadrant_with_no_opportunities_prints_the_warning(capsys):
     assert main(["--answers", str(EXAMPLE), "--format", "csv", "--quadrant", empty[0]]) == 0
     captured = capsys.readouterr()
     assert "no opportunity is left after the filters" in captured.err
+
+
+def test_list_quadrants_prints_every_quadrant(capsys):
+    from aiaudit.cli import list_quadrants
+
+    assert main(["--list-quadrants"]) == 0
+    assert capsys.readouterr().out.splitlines() == list(QUADRANTS)
+    assert list_quadrants().splitlines() == list(QUADRANTS)
+
+
+def test_list_quadrants_names_work_with_quadrant_option(capsys):
+    from aiaudit.cli import list_quadrants
+
+    for name in list_quadrants().splitlines():
+        assert main(["--answers", str(EXAMPLE), "--format", "csv", "--quadrant", name]) == 0
+        capsys.readouterr()
