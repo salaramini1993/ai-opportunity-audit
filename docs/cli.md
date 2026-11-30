@@ -61,6 +61,9 @@ These options print a list and stop. They do not need an answers file.
   Use quotation marks for a name with a space, for example
   `--quadrant "quick win"`. The default is to show all quadrants. It runs
   before `--min-priority` and `--top`. See [scoring](scoring.md#quadrant).
+- `--area NAME`: show only the opportunities in this area, for example
+  `--area support`. Use `--list-areas` to see the names. The default is to show
+  all areas. It runs after `--quadrant` and before `--min-priority` and `--top`.
 
 ## Other options
 

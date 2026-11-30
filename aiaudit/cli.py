@@ -305,6 +305,14 @@ def main(argv: list[str] | None = None) -> int:
         help="Show only the opportunities in this quadrant. The default is to show all.",
     )
     parser.add_argument(
+        "--area",
+        choices=AREAS,
+        default=None,
+        metavar="NAME",
+        help="Show only the opportunities in this area. Use --list-areas to see the names. "
+        "The default is to show all areas.",
+    )
+    parser.add_argument(
         "--quiet",
         action="store_true",
         help="Do not print warnings. Errors are still printed.",
@@ -374,6 +382,8 @@ def main(argv: list[str] | None = None) -> int:
         results = [r for r in results if r.opportunity.key not in args.exclude]
     if args.quadrant:
         results = [r for r in results if r.quadrant == args.quadrant]
+    if args.area:
+        results = [r for r in results if r.opportunity.area == args.area]
     if args.min_priority is not None:
         results = [r for r in results if r.priority >= args.min_priority]
     if args.top:
@@ -384,6 +394,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try a lower --min-priority or a higher --top.")
         if args.quadrant:
             hints.append("Try another --quadrant.")
+        if args.area:
+            hints.append("Try another --area.")
         if args.exclude:
             hints.append("Try fewer --exclude options.")
         print(
