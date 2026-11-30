@@ -49,6 +49,8 @@ Each file has these parts:
   Industry: retail. Weights: customer support and admin.
 - `examples/gym.json`: a gym with 1 site and 10 staff.
   Industry: services. Weights: HR and customer support.
+- `examples/it_services_firm.json`: an IT services firm with 1 office and
+  12 staff. Industry: services. Weights: admin and finance.
 
 ## Make your own example
 

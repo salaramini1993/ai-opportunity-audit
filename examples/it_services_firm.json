@@ -1,0 +1,39 @@
+{
+  "business_name": "Example IT Services Firm (1 office, 12 staff)",
+  "industry": "services",
+  "area_weights": {
+    "admin": 1.2,
+    "finance": 1.1
+  },
+  "answers": {
+    "sells_products": false,
+    "many_products": false,
+    "multi_language": true,
+    "support_volume": true,
+    "repeat_questions": true,
+    "email_heavy": true,
+    "posts_social": true,
+    "small_team": true,
+    "has_leads": true,
+    "uses_crm": true,
+    "writes_quotes": true,
+    "paper_invoices": false,
+    "manual_bookkeeping": false,
+    "monthly_reports": true,
+    "holds_stock": false,
+    "foreign_suppliers": false,
+    "many_meetings": true,
+    "many_documents": true,
+    "staff_ask_same": true,
+    "hires_often": true,
+    "writes_job_ads": true,
+    "many_applicants": true,
+    "sells_online": false,
+    "gets_reviews": false,
+    "many_returns": false,
+    "ships_parcels": false,
+    "where_is_my_order": false,
+    "ships_abroad": false,
+    "customs_documents": false
+  }
+}
