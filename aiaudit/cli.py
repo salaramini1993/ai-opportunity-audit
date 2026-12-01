@@ -409,6 +409,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try another --area.")
         if args.exclude:
             hints.append("Try fewer --exclude options.")
+        if args.include:
+            hints.append("Try more --include options.")
         print(
             "Warning: no opportunity is left after the filters. " + " ".join(hints),
             file=sys.stderr,

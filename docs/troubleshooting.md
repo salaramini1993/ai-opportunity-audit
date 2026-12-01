@@ -48,8 +48,8 @@ Errors go to the terminal (stderr). The command then stops with exit code 2.
   The `--min-priority`, `--top`, `--quadrant` or `--exclude` option hid every
   opportunity. The tool still makes the report, but the report has no
   opportunity in it. The warning ends with a hint for each filter you used:
-  `Try a lower --min-priority or a higher --top.`, `Try another --quadrant.`
-  or `Try fewer --exclude options.`
+  `Try a lower --min-priority or a higher --top.`, `Try another --quadrant.`,
+  `Try fewer --exclude options.` or `Try more --include options.`
   Use a lower number for `--min-priority`, a higher number for `--top`, another
-  quadrant for `--quadrant`, or fewer keys for `--exclude`.
+  quadrant for `--quadrant`, fewer keys for `--exclude`, or more keys for `--include`.
   Use `--quiet` to hide this warning.

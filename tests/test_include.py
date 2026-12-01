@@ -81,3 +81,14 @@ def test_include_key_parser_returns_the_key(capsys):
     assert parse_exclude(all_keys_for_example()[0]) == all_keys_for_example()[0]
     with pytest.raises(argparse.ArgumentTypeError):
         parse_exclude("no_such_opportunity")
+
+
+def test_include_hint_names_only_the_include_filter(capsys):
+    chosen = all_keys_for_example()[0]
+    args = ["--answers", str(EXAMPLE), "--format", "csv", "--out", "/dev/null"]
+    # The key is shown, so the filter that hides it is --exclude.
+    assert main([*args, "--include", chosen, "--exclude", chosen]) == 0
+    err = capsys.readouterr().err
+    assert "Try more --include options." in err
+    assert "Try fewer --exclude options." in err
+    assert "--top" not in err
