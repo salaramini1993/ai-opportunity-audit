@@ -56,6 +56,10 @@ These options print a list and stop. They do not need an answers file.
   `--exclude support_faq_assistant`. Use `--list-opportunities` to see the keys.
   Use this option more than one time for more opportunities. The default is
   to hide none. It runs before `--min-priority` and `--top`.
+- `--include KEY`: show only the opportunity with this key, for example
+  `--include support_faq_assistant`. Use this option more than one time for
+  more opportunities. The default is to show all of them. It runs before
+  `--exclude`, `--quadrant`, `--area`, `--min-priority` and `--top`.
 - `--quadrant NAME`: show only the opportunities in this quadrant. The names
   are `quick win`, `strategic project`, `small improvement` and `not now`.
   Use quotation marks for a name with a space, for example
