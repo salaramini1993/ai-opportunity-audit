@@ -78,6 +78,8 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] The empty-filter warning gives a hint only for the filters that were used (`--quadrant`, `--exclude`)
 - [x] The empty-filter warning gives a hint for `--include` too
 - [x] Warn on stderr when `--include` and `--exclude` name the same key
+- [x] Show an error (not a traceback) when the answers file is not a JSON object or has no `answers` object
+- [x] Show an error (not a traceback) when the answers file cannot be read
 
 ## Docs
 

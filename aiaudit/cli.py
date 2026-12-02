@@ -73,6 +73,10 @@ def load_answers(
     The industry is None if the file does not have it.
     """
     data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("the answers file must hold a JSON object")
+    if not isinstance(data.get("answers"), dict):
+        raise ValueError("the answers file must have an 'answers' object")
     weights = data.get("area_weights", {})
     if not isinstance(weights, dict):
         raise ValueError("'area_weights' must be an object")
@@ -382,6 +386,9 @@ def main(argv: list[str] | None = None) -> int:
             name, answers = "Unnamed business", ask_interactive()
     except ValueError as err:
         print(f"Error: {err}", file=sys.stderr)
+        return 2
+    except OSError as err:
+        print(f"Error: cannot read the answers file: {err}", file=sys.stderr)
         return 2
     if args.name:
         name = args.name

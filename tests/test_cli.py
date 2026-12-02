@@ -50,8 +50,7 @@ def test_invalid_json_returns_error(tmp_path, capsys):
 
 def test_missing_answers_key_is_an_error(tmp_path):
     src = write_json(tmp_path / "no_answers.json", {"business_name": "X"})
-    with pytest.raises(KeyError):
-        main(["--answers", str(src)])
+    assert main(["--answers", str(src)]) == 2
 
 
 def test_unknown_question_key_returns_error(tmp_path, capsys):

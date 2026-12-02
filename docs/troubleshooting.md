@@ -33,6 +33,17 @@ Errors go to the terminal (stderr). The command then stops with exit code 2.
   The `area_weights` value in the answers file is a list or a number.
   Write it as an object, for example `{"marketing": 1.3}`.
 
+- `Error: the answers file must hold a JSON object`
+  The whole answers file is a list, a number or some other JSON value.
+  Write the file as one JSON object. Run `python -m aiaudit --template` to see the form.
+
+- `Error: the answers file must have an 'answers' object`
+  The file has no `answers` key, or the `answers` value is not an object.
+  Add an `answers` object that maps each question key to `true`, `false` or a number.
+
+- `Error: cannot read the answers file: ...`
+  The path is wrong, or the file cannot be opened. Check the path and the file permissions.
+
 - `Error: unknown language 'CODE'. Use one of: ...`
   The `--lang` code is not supported.
   Run `python -m aiaudit --list-languages` to see the valid codes.
