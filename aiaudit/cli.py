@@ -355,6 +355,16 @@ def main(argv: list[str] | None = None) -> int:
     if not args.answers and not args.interactive:
         parser.error("one of the arguments --answers --interactive is required")
 
+    if not args.quiet:
+        # A key in both lists is shown by --include and hidden by --exclude.
+        both = sorted(set(args.include) & set(args.exclude))
+        if both:
+            print(
+                "Warning: these keys are in both --include and --exclude, so they are hidden: "
+                + ", ".join(both),
+                file=sys.stderr,
+            )
+
     weights: dict[str, object] = {}
     industry: object = None
     try:

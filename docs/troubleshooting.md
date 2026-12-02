@@ -53,3 +53,7 @@ Errors go to the terminal (stderr). The command then stops with exit code 2.
   Use a lower number for `--min-priority`, a higher number for `--top`, another
   quadrant for `--quadrant`, fewer keys for `--exclude`, or more keys for `--include`.
   Use `--quiet` to hide this warning.
+- `Warning: these keys are in both --include and --exclude, so they are hidden: ...`
+  The same key is in `--include` and in `--exclude`. `--include` shows it,
+  then `--exclude` hides it. The report leaves out each key that the warning lists.
+  Remove the key from one of the two options. Use `--quiet` to hide this warning.

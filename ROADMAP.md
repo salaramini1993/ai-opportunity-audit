@@ -77,6 +77,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] Warn on stderr when `--min-priority` or `--top` hides every opportunity
 - [x] The empty-filter warning gives a hint only for the filters that were used (`--quadrant`, `--exclude`)
 - [x] The empty-filter warning gives a hint for `--include` too
+- [x] Warn on stderr when `--include` and `--exclude` name the same key
 
 ## Docs
 
