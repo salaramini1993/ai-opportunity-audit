@@ -51,6 +51,8 @@ Each file has these parts:
   Industry: services. Weights: HR and customer support.
 - `examples/it_services_firm.json`: an IT services firm with 1 office and
   12 staff. Industry: services. Weights: admin and finance.
+- `examples/car_repair_garage.json`: a car repair garage with 1 site and
+  7 staff. Industry: services. Weights: customer support and finance.
 
 ## Make your own example
 

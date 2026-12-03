@@ -100,6 +100,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] Example business: pharmacy
 - [x] Example business: gym
 - [x] Example business: IT services firm
+- [x] Example business: car repair garage
 - [x] CHANGELOG.md
 - [x] CONTRIBUTING.md
 - [x] `docs/scoring.md`: the scoring rules, with a test that checks the values
