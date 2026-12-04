@@ -42,3 +42,17 @@ def test_every_example_answer_has_a_valid_value():
             assert isinstance(value, int) and 0 <= value <= 3, (
                 f"{path.name}: {key} must be a bool or a whole number from 0 to 3"
             )
+
+
+def test_every_example_has_a_unique_business_name():
+    names = {}
+    for path in EXAMPLES:
+        name = load(path)["business_name"]
+        assert name not in names, f"{path.name} repeats the name of {names.get(name)}"
+        names[name] = path.name
+
+
+def test_every_example_business_name_is_not_a_placeholder():
+    for path in EXAMPLES:
+        name = load(path)["business_name"].strip().lower()
+        assert name not in {"", "unnamed business", "your business"}, path.name
