@@ -55,6 +55,8 @@ Each file has these parts:
   7 staff. Industry: services. Weights: customer support and finance.
 - `examples/tutoring_centre.json`: a tutoring centre with 2 sites and
   8 staff. Industry: services. Weights: marketing and admin.
+- `examples/bookshop.json`: a bookshop with 1 shop, 4 staff and an online
+  shop. Industry: retail. Weights: sales and e-commerce.
 
 ## Make your own example
 
