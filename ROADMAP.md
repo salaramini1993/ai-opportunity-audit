@@ -32,6 +32,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--list-quadrants` option that prints the quadrant names for `--quadrant`
 - [x] `--area NAME` option that shows only the opportunities in one area
 - [x] `--out` makes the missing folders of the output file, and prints an error if the file cannot be written
+- [x] `--answers -` reads the answers JSON from standard input
 
 ## Catalog
 

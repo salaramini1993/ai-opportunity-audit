@@ -71,8 +71,14 @@ def load_answers(
 
     The "area_weights" object and the "industry" name are optional.
     The industry is None if the file does not have it.
+    If the path is "-", the JSON is read from standard input.
     """
-    data = json.loads(path.read_text(encoding="utf-8"))
+    if str(path) == "-":
+        # Read the whole input. A bad JSON text raises ValueError, as for a file.
+        text = sys.stdin.read()
+    else:
+        text = path.read_text(encoding="utf-8")
+    data = json.loads(text)
     if not isinstance(data, dict):
         raise ValueError("the answers file must hold a JSON object")
     if not isinstance(data.get("answers"), dict):
@@ -201,7 +207,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="aiaudit", description="Run an AI opportunity audit.")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     src = parser.add_mutually_exclusive_group()
-    src.add_argument("--answers", type=Path, help="JSON file with answers")
+    src.add_argument(
+        "--answers", type=Path, help="JSON file with answers (use - to read it from stdin)"
+    )
     src.add_argument("--interactive", action="store_true", help="Ask the questions in the terminal")
     parser.add_argument(
         "--list-questions",

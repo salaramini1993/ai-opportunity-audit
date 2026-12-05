@@ -10,6 +10,8 @@ These two options cannot be used together.
 
 - `--answers FILE`: read the answers, the business name, the area
   weights and the industry from a JSON file. See the files in `examples/`.
+  Use `-` as the file name to read the JSON from standard input, for example
+  `cat examples/bakery.json | aiaudit --answers -`.
 - `--interactive`: ask the questions in the terminal.
 
 ## Listing options
