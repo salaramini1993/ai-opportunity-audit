@@ -82,6 +82,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] Show an error (not a traceback) when the answers file is not a JSON object or has no `answers` object
 - [x] Show an error (not a traceback) when the answers file cannot be read
 - [x] Test that every example file has a unique business name, not a placeholder
+- [x] Test that every industry in the catalog has at least one example file
 
 ## Docs
 

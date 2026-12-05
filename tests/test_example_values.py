@@ -21,6 +21,12 @@ def test_every_example_industry_is_known():
             assert industry in INDUSTRIES, f"{path.name} has unknown industry {industry}"
 
 
+def test_every_industry_has_an_example_file():
+    used = {load(path).get("industry") for path in EXAMPLES}
+    missing = sorted(set(INDUSTRIES) - used)
+    assert not missing, f"no example file uses these industries: {', '.join(missing)}"
+
+
 def test_every_example_area_weight_is_a_known_area():
     for path in EXAMPLES:
         for area in load(path).get("area_weights", {}):
