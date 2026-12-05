@@ -1,0 +1,39 @@
+{
+  "business_name": "Example Cleaning Company (1 office, 14 staff)",
+  "industry": "services",
+  "area_weights": {
+    "customer_support": 1.2,
+    "finance": 1.1
+  },
+  "answers": {
+    "sells_products": false,
+    "many_products": false,
+    "multi_language": false,
+    "support_volume": true,
+    "repeat_questions": true,
+    "email_heavy": true,
+    "posts_social": false,
+    "small_team": false,
+    "has_leads": true,
+    "uses_crm": false,
+    "writes_quotes": true,
+    "paper_invoices": true,
+    "manual_bookkeeping": true,
+    "monthly_reports": true,
+    "holds_stock": false,
+    "foreign_suppliers": false,
+    "many_meetings": false,
+    "many_documents": true,
+    "staff_ask_same": true,
+    "hires_often": true,
+    "writes_job_ads": true,
+    "many_applicants": true,
+    "sells_online": false,
+    "gets_reviews": true,
+    "many_returns": false,
+    "ships_parcels": false,
+    "where_is_my_order": false,
+    "ships_abroad": false,
+    "customs_documents": false
+  }
+}
