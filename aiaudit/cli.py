@@ -165,6 +165,16 @@ def list_formats() -> str:
     return "\n".join(FORMATS)
 
 
+# Sort orders that you can use with --sort. The first one is the default.
+# Each key is a function that gives a sort key for one scored opportunity.
+SORT_KEYS = {
+    "priority": lambda r: (-r.priority, -r.impact, r.opportunity.key),
+    "impact": lambda r: (-r.impact, -r.priority, r.opportunity.key),
+    "effort": lambda r: (r.effort, -r.priority, r.opportunity.key),
+    "fit": lambda r: (-r.fit, -r.priority, r.opportunity.key),
+}
+
+
 def list_quadrants() -> str:
     """Return one quadrant name for each line, in the order of QUADRANTS."""
     return "\n".join(QUADRANTS)
@@ -284,6 +294,14 @@ def main(argv: list[str] | None = None) -> int:
         default=DEFAULT_LANGUAGE,
         help="Language of the report headings and labels. The default is en. "
         "The markdown and html formats use this option. The csv format does not.",
+    )
+    parser.add_argument(
+        "--sort",
+        choices=list(SORT_KEYS),
+        default="priority",
+        help="Sort the opportunities by this value. "
+        "priority, impact and fit: highest first. effort: lowest first. "
+        "The default is priority.",
     )
     parser.add_argument(
         "--top",
@@ -422,6 +440,7 @@ def main(argv: list[str] | None = None) -> int:
         results = [r for r in results if r.opportunity.area == args.area]
     if args.min_priority is not None:
         results = [r for r in results if r.priority >= args.min_priority]
+    results = sorted(results, key=SORT_KEYS[args.sort])
     if args.top:
         results = results[: args.top]
     if shown_before_filters and not results and not args.quiet:

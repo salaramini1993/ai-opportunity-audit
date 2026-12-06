@@ -47,6 +47,9 @@ These options print a list and stop. They do not need an answers file.
   more areas. A value here replaces the same value in the answers file.
 - `--industry NAME`: show only the opportunities for this industry. It
   replaces the industry in the answers file.
+- `--sort KEY`: sort the opportunities by `priority` (the default), `impact`
+  or `fit` (highest first), or by `effort` (lowest first). The sort runs after
+  the filters and before `--top`.
 - `--top NUMBER`: show only the NUMBER opportunities with the highest
   priority. The number must be 1 or more. The default is to show all
   opportunities that fit.
