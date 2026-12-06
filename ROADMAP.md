@@ -34,6 +34,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--out` makes the missing folders of the output file, and prints an error if the file cannot be written
 - [x] `--answers -` reads the answers JSON from standard input
 - [x] `--sort KEY` option that sorts by priority, impact, fit or effort
+- [x] `--list-sort-keys` option that prints the sort key names for `--sort`
 
 ## Catalog
 

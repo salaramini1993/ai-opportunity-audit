@@ -26,6 +26,7 @@ These options print a list and stop. They do not need an answers file.
   English names.
 - `--list-formats`: print the report format names for `--format`.
 - `--list-quadrants`: print the quadrant names for `--quadrant`.
+- `--list-sort-keys`: print the sort key names for `--sort`.
 - `--template`: print a blank answers file with every question key set to
   false. Save it, change the answers and run it with `--answers`.
 

@@ -68,3 +68,8 @@ def test_unknown_sort_key_is_rejected(capsys):
         main(["--answers", str(EXAMPLE), "--sort", "name"])
     assert exc.value.code == 2
     assert "invalid choice" in capsys.readouterr().err
+
+
+def test_list_sort_keys_prints_every_key(capsys):
+    assert main(["--list-sort-keys"]) == 0
+    assert capsys.readouterr().out.split() == list(SORT_KEYS)
