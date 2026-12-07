@@ -29,6 +29,8 @@ These options print a list and stop. They do not need an answers file.
 - `--list-sort-keys`: print the sort key names for `--sort`.
 - `--list-cost-levels`: print the cost levels (low, medium, high) with
   their euro ranges. These are the values for `cost_per_month` in the catalog.
+- `--list-weight-range`: print the lowest (`min`) and highest (`max`) weight
+  for `--weight`.
 - `--template`: print a blank answers file with every question key set to
   false. Save it, change the answers and run it with `--answers`.
 

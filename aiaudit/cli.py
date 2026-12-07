@@ -18,6 +18,7 @@ Usage:
     python -m aiaudit --list-quadrants
     python -m aiaudit --list-sort-keys
     python -m aiaudit --list-cost-levels
+    python -m aiaudit --list-weight-range
     python -m aiaudit --template > my_business.json
 """
 
@@ -35,7 +36,7 @@ from .i18n import DEFAULT_LANGUAGE, LANGUAGES
 from .json_report import render_json
 from .questions import QUESTIONS
 from .report import render_markdown
-from .scoring import MAX_SCALE, QUADRANTS, score
+from .scoring import MAX_SCALE, MAX_WEIGHT, MIN_WEIGHT, QUADRANTS, score
 
 
 def parse_interactive_answer(raw: str) -> bool | int | None:
@@ -192,6 +193,11 @@ def list_cost_levels() -> str:
     return "\n".join(f"{level}: {cost}" for level, cost in COST_LEVELS.items())
 
 
+def list_weight_range() -> str:
+    """Return the lowest and the highest value that you can use with --weight."""
+    return f"min: {MIN_WEIGHT:g}\nmax: {MAX_WEIGHT:g}"
+
+
 def list_questions() -> str:
     """Return one line for each question: its key, then its text."""
     return "\n".join(f"{q.key}: {q.text}" for q in QUESTIONS)
@@ -278,6 +284,11 @@ def main(argv: list[str] | None = None) -> int:
         "--list-cost-levels",
         action="store_true",
         help="Print the cost levels that a catalog entry can use for cost_per_month and stop.",
+    )
+    parser.add_argument(
+        "--list-weight-range",
+        action="store_true",
+        help="Print the lowest and highest weight that you can use with --weight and stop.",
     )
     parser.add_argument("--name", default=None, help="Business name for the report")
     parser.add_argument("--out", type=Path, default=None, help="Write the report to this file")
@@ -406,6 +417,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.list_cost_levels:
         print(list_cost_levels())
+        return 0
+    if args.list_weight_range:
+        print(list_weight_range())
         return 0
     if args.template:
         print(answers_template())
