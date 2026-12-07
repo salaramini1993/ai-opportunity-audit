@@ -17,6 +17,7 @@ Usage:
     python -m aiaudit --list-formats
     python -m aiaudit --list-quadrants
     python -m aiaudit --list-sort-keys
+    python -m aiaudit --list-cost-levels
     python -m aiaudit --template > my_business.json
 """
 
@@ -27,7 +28,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from . import __version__
-from .catalog import AREAS, CATALOG, INDUSTRIES
+from .catalog import AREAS, CATALOG, COST_LEVELS, INDUSTRIES
 from .csv_report import render_csv
 from .html_report import render_html
 from .i18n import DEFAULT_LANGUAGE, LANGUAGES
@@ -186,6 +187,11 @@ def list_sort_keys() -> str:
     return "\n".join(SORT_KEYS)
 
 
+def list_cost_levels() -> str:
+    """Return one cost level for each line, from low to high, with its range."""
+    return "\n".join(f"{level}: {cost}" for level, cost in COST_LEVELS.items())
+
+
 def list_questions() -> str:
     """Return one line for each question: its key, then its text."""
     return "\n".join(f"{q.key}: {q.text}" for q in QUESTIONS)
@@ -267,6 +273,11 @@ def main(argv: list[str] | None = None) -> int:
         "--list-sort-keys",
         action="store_true",
         help="Print the sort key names that you can use with --sort and stop.",
+    )
+    parser.add_argument(
+        "--list-cost-levels",
+        action="store_true",
+        help="Print the cost levels that a catalog entry can use for cost_per_month and stop.",
     )
     parser.add_argument("--name", default=None, help="Business name for the report")
     parser.add_argument("--out", type=Path, default=None, help="Write the report to this file")
@@ -392,6 +403,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.list_sort_keys:
         print(list_sort_keys())
+        return 0
+    if args.list_cost_levels:
+        print(list_cost_levels())
         return 0
     if args.template:
         print(answers_template())

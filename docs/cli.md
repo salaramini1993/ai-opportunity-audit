@@ -27,6 +27,8 @@ These options print a list and stop. They do not need an answers file.
 - `--list-formats`: print the report format names for `--format`.
 - `--list-quadrants`: print the quadrant names for `--quadrant`.
 - `--list-sort-keys`: print the sort key names for `--sort`.
+- `--list-cost-levels`: print the cost levels (low, medium, high) with
+  their euro ranges. These are the values for `cost_per_month` in the catalog.
 - `--template`: print a blank answers file with every question key set to
   false. Save it, change the answers and run it with `--answers`.
 

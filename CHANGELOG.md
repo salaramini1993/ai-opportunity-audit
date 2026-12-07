@@ -7,6 +7,7 @@ The newest changes are at the top.
 
 ### Added
 
+- `--list-cost-levels` option that prints the cost levels and their ranges.
 - Pharmacy example business (`examples/pharmacy.json`).
 - Gym example business (`examples/gym.json`).
 - `--exclude KEY` option that hides an opportunity by key. It can be repeated.

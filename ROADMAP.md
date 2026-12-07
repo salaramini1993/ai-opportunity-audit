@@ -35,6 +35,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--answers -` reads the answers JSON from standard input
 - [x] `--sort KEY` option that sorts by priority, impact, fit or effort
 - [x] `--list-sort-keys` option that prints the sort key names for `--sort`
+- [x] `--list-cost-levels` option that prints the cost levels and their ranges
 
 ## Catalog
 
