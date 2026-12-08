@@ -19,6 +19,7 @@ Usage:
     python -m aiaudit --list-sort-keys
     python -m aiaudit --list-cost-levels
     python -m aiaudit --list-weight-range
+    python -m aiaudit --list-answer-scale
     python -m aiaudit --template > my_business.json
 """
 
@@ -198,6 +199,11 @@ def list_weight_range() -> str:
     return f"min: {MIN_WEIGHT:g}\nmax: {MAX_WEIGHT:g}"
 
 
+def list_answer_scale() -> str:
+    """Return the lowest and the highest number that you can use as an answer."""
+    return f"min: 0\nmax: {MAX_SCALE}"
+
+
 def list_questions() -> str:
     """Return one line for each question: its key, then its text."""
     return "\n".join(f"{q.key}: {q.text}" for q in QUESTIONS)
@@ -289,6 +295,11 @@ def main(argv: list[str] | None = None) -> int:
         "--list-weight-range",
         action="store_true",
         help="Print the lowest and highest weight that you can use with --weight and stop.",
+    )
+    parser.add_argument(
+        "--list-answer-scale",
+        action="store_true",
+        help="Print the lowest and highest number that you can use as an answer and stop.",
     )
     parser.add_argument("--name", default=None, help="Business name for the report")
     parser.add_argument("--out", type=Path, default=None, help="Write the report to this file")
@@ -420,6 +431,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.list_weight_range:
         print(list_weight_range())
+        return 0
+    if args.list_answer_scale:
+        print(list_answer_scale())
         return 0
     if args.template:
         print(answers_template())

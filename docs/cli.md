@@ -31,6 +31,8 @@ These options print a list and stop. They do not need an answers file.
   their euro ranges. These are the values for `cost_per_month` in the catalog.
 - `--list-weight-range`: print the lowest (`min`) and highest (`max`) weight
   for `--weight`.
+- `--list-answer-scale`: print the lowest (`min`) and highest (`max`) number
+  that you can use as an answer on the scale.
 - `--template`: print a blank answers file with every question key set to
   false. Save it, change the answers and run it with `--answers`.
 
