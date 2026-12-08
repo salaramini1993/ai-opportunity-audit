@@ -348,6 +348,11 @@ def main(argv: list[str] | None = None) -> int:
         "The default is priority.",
     )
     parser.add_argument(
+        "--reverse",
+        action="store_true",
+        help="Reverse the order that --sort gives. The default is off.",
+    )
+    parser.add_argument(
         "--top",
         type=parse_top,
         default=None,
@@ -496,7 +501,7 @@ def main(argv: list[str] | None = None) -> int:
         results = [r for r in results if r.opportunity.area == args.area]
     if args.min_priority is not None:
         results = [r for r in results if r.priority >= args.min_priority]
-    results = sorted(results, key=SORT_KEYS[args.sort])
+    results = sorted(results, key=SORT_KEYS[args.sort], reverse=args.reverse)
     if args.top:
         results = results[: args.top]
     if shown_before_filters and not results and not args.quiet:

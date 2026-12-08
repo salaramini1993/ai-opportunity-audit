@@ -57,6 +57,8 @@ These options print a list and stop. They do not need an answers file.
 - `--sort KEY`: sort the opportunities by `priority` (the default), `impact`
   or `fit` (highest first), or by `effort` (lowest first). The sort runs after
   the filters and before `--top`.
+- `--reverse`: reverse the order that `--sort` gives. For example,
+  `--sort effort --reverse` puts the highest effort first.
 - `--top NUMBER`: show only the NUMBER opportunities with the highest
   priority. The number must be 1 or more. The default is to show all
   opportunities that fit.

@@ -38,6 +38,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--list-cost-levels` option that prints the cost levels and their ranges
 - [x] `--list-weight-range` option that prints the lowest and highest `--weight` value
 - [x] `--list-answer-scale` option that prints the lowest and highest answer number
+- [x] `--reverse` option that reverses the order that `--sort` gives
 
 ## Catalog
 

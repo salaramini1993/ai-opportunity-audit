@@ -10,6 +10,7 @@ The newest changes are at the top.
 - `--list-cost-levels` option that prints the cost levels and their ranges.
 - `--list-weight-range` option that prints the lowest and highest `--weight` value.
 - `--list-answer-scale` option that prints the lowest and highest answer number.
+- `--reverse` option that reverses the order that `--sort` gives.
 - Pharmacy example business (`examples/pharmacy.json`).
 - Gym example business (`examples/gym.json`).
 - `--exclude KEY` option that hides an opportunity by key. It can be repeated.
