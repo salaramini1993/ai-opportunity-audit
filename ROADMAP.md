@@ -123,3 +123,4 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `docs/troubleshooting.md`: each error and warning message and its fix, with a test that checks the messages
 - [x] README has a documentation section that links every page in `docs/`, with a test that checks the links
 - [x] `docs/cli.md` has an exit codes section (0 and 2), with a test that checks the codes
+- [x] `docs/glossary.md`: the words that the audit uses, with a test that checks the terms, quadrants and cost levels
