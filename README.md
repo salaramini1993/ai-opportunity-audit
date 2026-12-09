@@ -263,6 +263,18 @@ Each opportunity has these fields:
 The tool checks the file when it starts. If a field is not correct,
 the tool stops and shows an error.
 
+## Documentation
+
+These files in `docs/` give more detail:
+
+- [docs/cli.md](docs/cli.md): every command-line option.
+- [docs/scoring.md](docs/scoring.md): how the scores are calculated.
+- [docs/report_formats.md](docs/report_formats.md): the report formats and CSV columns.
+- [docs/examples.md](docs/examples.md): the example business files.
+- [docs/catalog.md](docs/catalog.md): the catalog fields and checks.
+- [docs/interview.md](docs/interview.md): how to run an audit interview.
+- [docs/troubleshooting.md](docs/troubleshooting.md): error and warning messages and their fixes.
+
 ## Run the tests
 
 ```bash
