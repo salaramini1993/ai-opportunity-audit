@@ -90,3 +90,15 @@ These options print a list and stop. They do not need an answers file.
   still printed.
 - `--version`: print the version of the toolkit.
 - `-h` or `--help`: print the help text.
+
+## Exit codes
+
+The command ends with one of these exit codes:
+
+- `0`: the command worked. The report was printed or written, or a list
+  option printed its list.
+- `2`: the command did not work. This includes a wrong option, a value
+  that is not allowed, an answers file that cannot be read or is not
+  valid, and a report file that cannot be written.
+
+Errors go to the terminal (stderr). Warnings also go to stderr.
