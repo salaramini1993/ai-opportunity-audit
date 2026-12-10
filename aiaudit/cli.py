@@ -224,25 +224,29 @@ def list_opportunities() -> str:
     return "\n".join(f"{item.key}: {item.area}: {item.title}" for item in CATALOG)
 
 
-def show_opportunity(key: str) -> str:
-    """Return the details of one opportunity, in English.
+def show_opportunity(key: str, lang: str = "en") -> str:
+    """Return the details of one opportunity.
 
-    The text has one labelled line for each field. The risks and the
-    GDPR notes are lists. A list is left out when it is empty.
+    The labels are always in English. The title, the description, the
+    risks and the GDPR notes are in the language. If the catalog has no
+    translation for the language, the English text is used.
+    The risks and the GDPR notes are lists. A list is left out when it is empty.
     """
     item = by_key(key)
     lines = [
         f"Key: {item.key}",
         f"Area: {item.area}",
-        f"Title: {item.title}",
-        f"Description: {item.description}",
+        f"Title: {item.text('title', lang)}",
+        f"Description: {item.text('description', lang)}",
     ]
-    if item.risks:
+    risks = item.sentences("risks", lang)
+    if risks:
         lines.append("Risks and checks:")
-        lines.extend(f"- {text}" for text in item.risks)
-    if item.gdpr_notes:
+        lines.extend(f"- {text}" for text in risks)
+    notes = item.sentences("gdpr_notes", lang)
+    if notes:
         lines.append("GDPR notes:")
-        lines.extend(f"- {text}" for text in item.gdpr_notes)
+        lines.extend(f"- {text}" for text in notes)
     return "\n".join(lines)
 
 
@@ -444,7 +448,7 @@ def main(argv: list[str] | None = None) -> int:
         print(list_opportunities())
         return 0
     if args.show:
-        print(show_opportunity(args.show))
+        print(show_opportunity(args.show, args.lang))
         return 0
     if args.list_industries:
         print(list_industries())

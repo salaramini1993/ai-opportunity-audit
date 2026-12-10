@@ -40,7 +40,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--list-answer-scale` option that prints the lowest and highest answer number
 - [x] `--reverse` option that reverses the order that `--sort` gives
 - [x] `--show KEY` option that prints the details of one opportunity
-- [ ] `--show` prints the title, description, risks and GDPR notes in the language of `--lang`
+- [x] `--show` prints the title, description, risks and GDPR notes in the language of `--lang`
 
 ## Catalog
 

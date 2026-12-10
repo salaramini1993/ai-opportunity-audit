@@ -22,7 +22,8 @@ These options print a list and stop. They do not need an answers file.
 - `--list-opportunities`: print each opportunity key, area and title.
 - `--show KEY`: print the details of one opportunity: its key, area, title,
   description, risks and checks, and GDPR notes. Use `--list-opportunities`
-  to see the keys.
+  to see the keys. The title, description, risks and GDPR notes use the
+  language of `--lang`. The labels stay in English.
 - `--list-industries`: print the industry names for `--industry`.
 - `--list-areas`: print the area names for `--weight`.
 - `--list-languages`: print the language codes for `--lang`, with their

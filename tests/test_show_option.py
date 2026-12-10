@@ -40,3 +40,18 @@ def test_show_rejects_an_unknown_key(capsys):
 def test_show_text_matches_the_catalog_entry():
     item = by_key(CATALOG[0].key)
     assert show_opportunity(item.key).splitlines()[3] == f"Description: {item.description}"
+
+
+@pytest.mark.parametrize("lang", ["sv", "fa"])
+def test_show_uses_the_language_for_the_title_and_risks(capsys, lang):
+    item = CATALOG[0]
+    assert main(["--show", item.key, "--lang", lang]) == 0
+    out = capsys.readouterr().out
+    assert f"Title: {item.text('title', lang)}" in out
+    assert f"- {item.sentences('risks', lang)[0]}" in out
+
+
+def test_show_keeps_english_labels_in_another_language():
+    text = show_opportunity(CATALOG[0].key, "sv")
+    assert text.splitlines()[0] == f"Key: {CATALOG[0].key}"
+    assert "Risks and checks:" in text
