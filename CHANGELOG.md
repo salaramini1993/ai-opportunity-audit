@@ -7,6 +7,7 @@ The newest changes are at the top.
 
 ### Added
 
+- `--show KEY` option that prints the details of one opportunity.
 - `--list-cost-levels` option that prints the cost levels and their ranges.
 - `--list-weight-range` option that prints the lowest and highest `--weight` value.
 - `--list-answer-scale` option that prints the lowest and highest answer number.

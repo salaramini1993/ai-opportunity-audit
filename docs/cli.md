@@ -20,6 +20,9 @@ These options print a list and stop. They do not need an answers file.
 
 - `--list-questions`: print each question key and its text.
 - `--list-opportunities`: print each opportunity key, area and title.
+- `--show KEY`: print the details of one opportunity: its key, area, title,
+  description, risks and checks, and GDPR notes. Use `--list-opportunities`
+  to see the keys.
 - `--list-industries`: print the industry names for `--industry`.
 - `--list-areas`: print the area names for `--weight`.
 - `--list-languages`: print the language codes for `--lang`, with their

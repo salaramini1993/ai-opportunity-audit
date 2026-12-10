@@ -30,7 +30,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from . import __version__
-from .catalog import AREAS, CATALOG, COST_LEVELS, INDUSTRIES
+from .catalog import AREAS, CATALOG, COST_LEVELS, INDUSTRIES, by_key
 from .csv_report import render_csv
 from .html_report import render_html
 from .i18n import DEFAULT_LANGUAGE, LANGUAGES
@@ -224,6 +224,28 @@ def list_opportunities() -> str:
     return "\n".join(f"{item.key}: {item.area}: {item.title}" for item in CATALOG)
 
 
+def show_opportunity(key: str) -> str:
+    """Return the details of one opportunity, in English.
+
+    The text has one labelled line for each field. The risks and the
+    GDPR notes are lists. A list is left out when it is empty.
+    """
+    item = by_key(key)
+    lines = [
+        f"Key: {item.key}",
+        f"Area: {item.area}",
+        f"Title: {item.title}",
+        f"Description: {item.description}",
+    ]
+    if item.risks:
+        lines.append("Risks and checks:")
+        lines.extend(f"- {text}" for text in item.risks)
+    if item.gdpr_notes:
+        lines.append("GDPR notes:")
+        lines.extend(f"- {text}" for text in item.gdpr_notes)
+    return "\n".join(lines)
+
+
 def answers_template() -> str:
     """Return a blank answers file as JSON text.
 
@@ -255,6 +277,14 @@ def main(argv: list[str] | None = None) -> int:
         "--list-opportunities",
         action="store_true",
         help="Print the opportunities with their keys, areas and titles and stop.",
+    )
+    parser.add_argument(
+        "--show",
+        type=parse_exclude,
+        default=None,
+        metavar="KEY",
+        help="Print the details of the opportunity with this key and stop. "
+        "Use --list-opportunities to see the keys.",
     )
     parser.add_argument(
         "--list-industries",
@@ -412,6 +442,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.list_opportunities:
         print(list_opportunities())
+        return 0
+    if args.show:
+        print(show_opportunity(args.show))
         return 0
     if args.list_industries:
         print(list_industries())
