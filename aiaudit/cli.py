@@ -395,6 +395,11 @@ def main(argv: list[str] | None = None) -> int:
         "The default is to show all opportunities that fit.",
     )
     parser.add_argument(
+        "--count",
+        action="store_true",
+        help="Print only how many opportunities are left after the filters",
+    )
+    parser.add_argument(
         "--min-priority",
         type=parse_min_priority,
         default=None,
@@ -557,6 +562,11 @@ def main(argv: list[str] | None = None) -> int:
             "Warning: no opportunity is left after the filters. " + " ".join(hints),
             file=sys.stderr,
         )
+
+    if args.count:
+        # Print only the number, so a script can read it. No report is made.
+        print(len(results))
+        return 0
 
     # score() checked the industry, so it is a known name or None here.
     if args.format == "csv":

@@ -86,6 +86,9 @@ These options print a list and stop. They do not need an answers file.
 - `--area NAME`: show only the opportunities in this area, for example
   `--area support`. Use `--list-areas` to see the names. The default is to show
   all areas. It runs after `--quadrant` and before `--min-priority` and `--top`.
+- `--count`: print only the number of opportunities that the filters leave,
+  for example `3`. No report is made, so `--format` and `--out` are not used.
+  It counts after all the filters and `--top`. Use it in a script.
 
 ## Other options
 
