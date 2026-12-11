@@ -7,6 +7,20 @@ The newest changes are at the top.
 
 ### Added
 
+- `--answers FILE` option that reads the answers from a JSON file. Use `--answers -` to read from standard input.
+- `--interactive` option that asks the questions in the terminal.
+- `--name` option that sets the business name in the report.
+- `--out FILE` option that writes the report to a file.
+- `--quiet` option that hides the warnings. Errors are still shown.
+- `--top NUMBER` option that shows only the highest-priority opportunities.
+- `--include KEY` option that shows only the chosen opportunities. It can be repeated.
+- `--quadrant NAME` option that shows only one quadrant.
+- `--area NAME` option that shows only the opportunities in one area.
+- `--list-formats` option that prints the report format names for `--format`.
+- `--list-languages` option that prints the language codes for `--lang`.
+- `--list-quadrants` option that prints the quadrant names for `--quadrant`.
+- `--list-sort-keys` option that prints the sort key names for `--sort`.
+- `--sort KEY` option that sorts the opportunities by priority, impact, fit or effort.
 - `--show KEY` option that prints the details of one opportunity.
 - `--list-cost-levels` option that prints the cost levels and their ranges.
 - `--list-weight-range` option that prints the lowest and highest `--weight` value.
