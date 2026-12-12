@@ -89,6 +89,11 @@ These options print a list and stop. They do not need an answers file.
 - `--count`: print only the number of opportunities that the filters leave,
   for example `3`. No report is made, so `--format` and `--out` are not used.
   It counts after all the filters and `--top`. Use it in a script.
+- `--total-hours`: print only the total hours saved per week for the
+  opportunities that the filters leave, for example `3-5`. A single number
+  is shown when the low and high totals are the same. No report is made.
+  It counts after all the filters and `--top`. If `--count` is also used,
+  only the count is printed.
 
 ## Other options
 

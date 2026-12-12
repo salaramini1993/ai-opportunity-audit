@@ -36,8 +36,8 @@ from .html_report import render_html
 from .i18n import DEFAULT_LANGUAGE, LANGUAGES
 from .json_report import render_json
 from .questions import QUESTIONS
-from .report import render_markdown
-from .scoring import MAX_SCALE, MAX_WEIGHT, MIN_WEIGHT, QUADRANTS, score
+from .report import format_hours, render_markdown
+from .scoring import MAX_SCALE, MAX_WEIGHT, MIN_WEIGHT, QUADRANTS, score, total_hours_saved
 
 
 def parse_interactive_answer(raw: str) -> bool | int | None:
@@ -400,6 +400,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Print only how many opportunities are left after the filters",
     )
     parser.add_argument(
+        "--total-hours",
+        action="store_true",
+        help="Print only the total hours saved per week for the opportunities "
+        "that are left after the filters",
+    )
+    parser.add_argument(
         "--min-priority",
         type=parse_min_priority,
         default=None,
@@ -566,6 +572,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.count:
         # Print only the number, so a script can read it. No report is made.
         print(len(results))
+        return 0
+
+    if args.total_hours:
+        # Print only the total hours, so a script can read it. No report is made.
+        print(format_hours(total_hours_saved(results)))
         return 0
 
     # score() checked the industry, so it is a known name or None here.

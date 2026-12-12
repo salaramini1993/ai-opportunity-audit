@@ -7,6 +7,7 @@ The newest changes are at the top.
 
 ### Added
 
+- `--total-hours` option that prints only the total hours saved per week for the opportunities the filters leave.
 - `--count` option that prints only how many opportunities the filters leave.
 - `--answers FILE` option that reads the answers from a JSON file. Use `--answers -` to read from standard input.
 - `--interactive` option that asks the questions in the terminal.
