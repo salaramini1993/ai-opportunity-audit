@@ -7,6 +7,7 @@ The newest changes are at the top.
 
 ### Added
 
+- `--sort hours` key that sorts the opportunities by the hours saved per week.
 - `--total-hours` option that prints only the total hours saved per week for the opportunities the filters leave.
 - `--count` option that prints only how many opportunities the filters leave.
 - `--answers FILE` option that reads the answers from a JSON file. Use `--answers -` to read from standard input.

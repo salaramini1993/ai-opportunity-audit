@@ -171,11 +171,21 @@ def list_formats() -> str:
 
 # Sort orders that you can use with --sort. The first one is the default.
 # Each key is a function that gives a sort key for one scored opportunity.
+def _hours_order(r) -> tuple[float, float, float, str]:
+    """Return a sort key that puts the most hours saved first.
+
+    An opportunity without an hours estimate counts as zero hours.
+    """
+    low, high = r.hours_saved or (0.0, 0.0)
+    return (-high, -low, -r.priority, r.opportunity.key)
+
+
 SORT_KEYS = {
     "priority": lambda r: (-r.priority, -r.impact, r.opportunity.key),
     "impact": lambda r: (-r.impact, -r.priority, r.opportunity.key),
     "effort": lambda r: (r.effort, -r.priority, r.opportunity.key),
     "fit": lambda r: (-r.fit, -r.priority, r.opportunity.key),
+    "hours": _hours_order,
 }
 
 
@@ -378,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
         choices=list(SORT_KEYS),
         default="priority",
         help="Sort the opportunities by this value. "
-        "priority, impact and fit: highest first. effort: lowest first. "
+        "priority, impact, fit and hours: highest first. effort: lowest first. "
         "The default is priority.",
     )
     parser.add_argument(

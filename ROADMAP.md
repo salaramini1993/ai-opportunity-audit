@@ -129,3 +129,4 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] CHANGELOG.md lists every command-line option, with a test that checks the help text
 - [x] `--count` option that prints how many opportunities the filters leave, without the report
 - [x] `--total-hours` option that prints the total hours saved per week for the opportunities the filters leave
+- [x] `--sort hours` key that sorts the opportunities by the hours saved per week

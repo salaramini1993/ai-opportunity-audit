@@ -58,8 +58,10 @@ These options print a list and stop. They do not need an answers file.
   more areas. A value here replaces the same value in the answers file.
 - `--industry NAME`: show only the opportunities for this industry. It
   replaces the industry in the answers file.
-- `--sort KEY`: sort the opportunities by `priority` (the default), `impact`
-  or `fit` (highest first), or by `effort` (lowest first). The sort runs after
+- `--sort KEY`: sort the opportunities by `priority` (the default), `impact`,
+  `fit` or `hours` (highest first), or by `effort` (lowest first). `hours` sorts
+  by the hours saved per week. An opportunity with no estimate counts as zero
+  hours. The sort runs after
   the filters and before `--top`.
 - `--reverse`: reverse the order that `--sort` gives. For example,
   `--sort effort --reverse` puts the highest effort first.
